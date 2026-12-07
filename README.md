@@ -62,7 +62,7 @@ Model menerima 5 parameter sensor utama:
    ```bash
    streamlit run app.py
    ```
-5. Buka browser dan akses alamat lokal yang muncul di terminal (biasanya `http://localhost:8501`).
+5. Buka browser dan akses alamat lokal yang muncul di terminal 
 
 ---
 
