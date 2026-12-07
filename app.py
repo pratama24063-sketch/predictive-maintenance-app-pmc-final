@@ -68,13 +68,9 @@ def apply_preset(preset_key: str) -> None:
 
 st.title("⚙️ Predictive Maintenance Mesin Milling (AI4I 2020)", anchor=False)
 st.caption(
-    f"Model klasifikasi berbasis Machine Learning ({model_name}) untuk deteksi dini "
-    "kegagalan proses milling — Sumber dataset: "
-    "[AI4I 2020 Predictive Maintenance (UCI)]"
-    "(https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)"
-)
-    f"Berbasis AI ({model_name}) — Masukkan pembacaan sensor operasional untuk "
-    "mendeteksi potensi kegagalan mesin secara real-time."
+    f"Berbasis AI ({model_name}) dengan dataset "
+    "[AI4I 2020](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset) "
+    "— Masukkan pembacaan sensor operasional untuk mendeteksi potensi kegagalan mesin milling secara real-time."
 )
 
 # Tombol simulasi cepat
