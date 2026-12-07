@@ -66,7 +66,7 @@ def apply_preset(preset_key: str) -> None:
         st.session_state[k] = v
 
 
-st.title("⚙️ Predictive Maintenance Mesin Milling (AI4I 2020)"), anchor=False)
+st.title("⚙️ Predictive Maintenance Mesin Milling (AI4I 2020)"), (anchor=False)
 st.caption(
     f"Model klasifikasi berbasis Machine Learning ({model_name}) untuk deteksi dini "
     "kegagalan proses milling — Sumber dataset: "
