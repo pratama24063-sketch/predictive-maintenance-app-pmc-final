@@ -14,20 +14,34 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CUSTOM CSS: BACKGROUND TECH GRID, HERO BANNER, GLASS CARDS & METRIC STYLING
+# CUSTOM CSS: LOCK WARNA UI (ANTI-HILANG SAAT DARK/LIGHT MODE WINDOWS/STREAMLIT)
 # ==============================================================================
 st.markdown(
     """
     <style>
+    /* Paksa browser & komponen native mengikuti skema warna terang yang konsisten */
+    :root, html, body, .stApp {
+        color-scheme: light !important;
+    }
+
     /* Background utama dengan gradasi lembut + pola grid teknik halus */
     .stApp {
-        background-color: #eef2f7;
+        background-color: #eef2f7 !important;
         background-image:
             radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.11) 0px, transparent 50%),
             radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.11) 0px, transparent 50%),
             linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+            linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px) !important;
+        background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px !important;
+        color: #0f172a !important;
+    }
+
+    /* Header bar atas transparan terang */
+    header[data-testid="stHeader"] {
+        background-color: rgba(238, 242, 247, 0.85) !important;
+    }
+    header[data-testid="stHeader"] * {
+        color: #0f172a !important;
     }
 
     /* Merapikan padding atas & lebar kontainer halaman */
@@ -37,13 +51,153 @@ st.markdown(
         max-width: 1200px;
     }
 
-    /* Styling Sidebar gelap elegan */
+    /* =========================================================================
+       LOCK WARNA TEKS DI AREA UTAMA (MAIN CONTENT)
+       ========================================================================= */
+    section.main h1,
+    section.main h2,
+    section.main h3,
+    section.main h4,
+    [data-testid="stMain"] h1,
+    [data-testid="stMain"] h2,
+    [data-testid="stMain"] h3,
+    [data-testid="stMain"] h4 {
+        color: #0f172a !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] span {
+        color: #1e293b !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stCaptionContainer"],
+    [data-testid="stMain"] [data-testid="stCaptionContainer"] p {
+        color: #475569 !important;
+    }
+
+    [data-testid="stMain"] label,
+    [data-testid="stMain"] [data-testid="stWidgetLabel"] p {
+        color: #334155 !important;
+        font-weight: 600 !important;
+    }
+
+    /* =========================================================================
+       LOCK WARNA INPUT NUMBER, TOMBOL STEP (+/-), & FILE UPLOADER
+       ========================================================================= */
+    [data-testid="stMain"] [data-baseweb="input"],
+    [data-testid="stMain"] [data-baseweb="base-input"] {
+        background-color: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+    }
+
+    [data-testid="stMain"] input {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+        background-color: transparent !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stNumberInputStepDown"],
+    [data-testid="stMain"] [data-testid="stNumberInputStepUp"] {
+        background-color: #e2e8f0 !important;
+        color: #0f172a !important;
+        border-left: 1px solid #cbd5e1 !important;
+    }
+    [data-testid="stMain"] [data-testid="stNumberInputStepDown"] svg,
+    [data-testid="stMain"] [data-testid="stNumberInputStepUp"] svg {
+        fill: #0f172a !important;
+        color: #0f172a !important;
+    }
+
+    /* Dropzone Upload CSV */
+    [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] {
+        background-color: #f8fafc !important;
+        border: 1.5px dashed #94a3b8 !important;
+        color: #1e293b !important;
+    }
+    [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] span,
+    [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] small,
+    [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] p {
+        color: #334155 !important;
+    }
+
+    /* =========================================================================
+       LOCK WARNA TOMBOL (SECONDARY & PRIMARY)
+       ========================================================================= */
+    [data-testid="stMain"] button[kind="secondary"],
+    [data-testid="stMain"] [data-testid="stBaseButton-secondary"] {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stMain"] button[kind="secondary"]:hover,
+    [data-testid="stMain"] [data-testid="stBaseButton-secondary"]:hover {
+        background-color: #f1f5f9 !important;
+        border-color: #94a3b8 !important;
+        color: #0f172a !important;
+    }
+    [data-testid="stMain"] button[kind="secondary"] p,
+    [data-testid="stMain"] [data-testid="stBaseButton-secondary"] p {
+        color: #0f172a !important;
+    }
+
+    [data-testid="stMain"] button[kind="primary"],
+    [data-testid="stMain"] [data-testid="stBaseButton-primary"],
+    [data-testid="stMain"] [data-testid="stFormSubmitButton"] button {
+        background-color: #1e3a8a !important;
+        color: #ffffff !important;
+        border: 1px solid #1e3a8a !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stMain"] button[kind="primary"]:hover,
+    [data-testid="stMain"] [data-testid="stBaseButton-primary"]:hover,
+    [data-testid="stMain"] [data-testid="stFormSubmitButton"] button:hover {
+        background-color: #1d4ed8 !important;
+        border-color: #1d4ed8 !important;
+        color: #ffffff !important;
+    }
+    [data-testid="stMain"] button[kind="primary"] p,
+    [data-testid="stMain"] [data-testid="stBaseButton-primary"] p,
+    [data-testid="stMain"] [data-testid="stFormSubmitButton"] button p {
+        color: #ffffff !important;
+    }
+
+    /* =========================================================================
+       LOCK WARNA METRIC & EXPANDER DI AREA UTAMA
+       ========================================================================= */
+    [data-testid="stMain"] [data-testid="stMetricValue"],
+    [data-testid="stMain"] [data-testid="stMetricValue"] div {
+        color: #0f172a !important;
+    }
+    [data-testid="stMain"] [data-testid="stMetricLabel"],
+    [data-testid="stMain"] [data-testid="stMetricLabel"] p {
+        color: #475569 !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stExpander"] {
+        background-color: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 12px !important;
+    }
+    [data-testid="stMain"] [data-testid="stExpander"] summary,
+    [data-testid="stMain"] [data-testid="stExpander"] summary p,
+    [data-testid="stMain"] [data-testid="stExpander"] summary svg {
+        color: #0f172a !important;
+        fill: #0f172a !important;
+    }
+
+    /* =========================================================================
+       STYLING & LOCK SIDEBAR GELAP ELEGAN
+       ========================================================================= */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-        color: #f8fafc;
+        background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+        color: #f8fafc !important;
     }
     section[data-testid="stSidebar"] .stMarkdown,
     section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] li,
     section[data-testid="stSidebar"] span,
     section[data-testid="stSidebar"] label,
     section[data-testid="stSidebar"] h1,
@@ -51,20 +205,35 @@ st.markdown(
     section[data-testid="stSidebar"] h3 {
         color: #f1f5f9 !important;
     }
-    section[data-testid="stSidebar"] [data-testid="stMetricValue"] {
+    section[data-testid="stSidebar"] [data-testid="stMetricValue"],
+    section[data-testid="stSidebar"] [data-testid="stMetricValue"] div {
         color: #38bdf8 !important;
         font-size: 1.35rem !important;
     }
-    section[data-testid="stSidebar"] [data-testid="stMetricLabel"] {
+    section[data-testid="stSidebar"] [data-testid="stMetricLabel"],
+    section[data-testid="stSidebar"] [data-testid="stMetricLabel"] p {
         color: #94a3b8 !important;
     }
+    section[data-testid="stSidebar"] a[data-testid="stBaseLinkButton-secondary"],
+    section[data-testid="stSidebar"] button {
+        background-color: rgba(255, 255, 255, 0.10) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    }
+    section[data-testid="stSidebar"] a[data-testid="stBaseLinkButton-secondary"]:hover,
+    section[data-testid="stSidebar"] button:hover {
+        background-color: rgba(255, 255, 255, 0.18) !important;
+        color: #ffffff !important;
+    }
 
-    /* Hero Banner Header */
+    /* =========================================================================
+       HERO BANNER HEADER
+       ========================================================================= */
     .hero-banner {
-        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%) !important;
         padding: 1.75rem 2rem;
         border-radius: 16px;
-        color: #ffffff;
+        color: #ffffff !important;
         box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.22);
         margin-bottom: 1.25rem;
         border: 1px solid rgba(255, 255, 255, 0.12);
@@ -73,7 +242,7 @@ st.markdown(
         display: inline-block;
         background: rgba(56, 189, 248, 0.2);
         border: 1px solid rgba(56, 189, 248, 0.45);
-        color: #bae6fd;
+        color: #bae6fd !important;
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.08em;
@@ -87,16 +256,19 @@ st.markdown(
         font-weight: 800;
         margin: 0 0 0.45rem 0;
         line-height: 1.25;
-        color: #ffffff;
+        color: #ffffff !important;
     }
     .hero-subtitle {
         font-size: 0.95rem;
-        color: #e2e8f0;
+        color: #e2e8f0 !important;
         margin: 0 0 1rem 0;
         line-height: 1.5;
     }
+    .hero-subtitle b {
+        color: #ffffff !important;
+    }
     .hero-subtitle a {
-        color: #7dd3fc;
+        color: #7dd3fc !important;
         text-decoration: underline;
         font-weight: 600;
     }
@@ -111,54 +283,75 @@ st.markdown(
         padding: 0.3rem 0.75rem;
         border-radius: 8px;
         font-size: 0.8rem;
-        color: #f8fafc;
+        color: #f8fafc !important;
+    }
+    .hero-pill b {
+        color: #ffffff !important;
     }
 
     /* Card Container Putih Semi-Transparan */
     div[data-testid="stForm"],
     div[data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: rgba(255, 255, 255, 0.94);
+        background-color: rgba(255, 255, 255, 0.96) !important;
         border-radius: 14px;
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-        border: 1px solid rgba(203, 213, 225, 0.8);
+        border: 1px solid rgba(203, 213, 225, 0.85) !important;
     }
 
-    /* Styling Tabs */
+    /* Styling & Lock Warna Tabs */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: rgba(255, 255, 255, 0.8);
+        background-color: rgba(255, 255, 255, 0.88) !important;
         padding: 0.35rem;
         border-radius: 12px;
-        border: 1px solid rgba(203, 213, 225, 0.8);
+        border: 1px solid rgba(203, 213, 225, 0.85);
     }
     .stTabs [data-baseweb="tab"] {
         border-radius: 8px;
         padding: 0.5rem 1rem;
         font-weight: 600;
+        color: #334155 !important;
+        background-color: transparent !important;
+    }
+    .stTabs [data-baseweb="tab"] p,
+    .stTabs [data-baseweb="tab"] span {
+        color: #334155 !important;
     }
     .stTabs [aria-selected="true"] {
         background-color: #1e3a8a !important;
         color: #ffffff !important;
     }
+    .stTabs [aria-selected="true"] p,
+    .stTabs [aria-selected="true"] span {
+        color: #ffffff !important;
+    }
 
     /* Box Rekomendasi Teknisi */
     .action-card {
-        background: #f8fafc;
+        background: #f8fafc !important;
         border-left: 4px solid #2563eb;
         padding: 0.85rem 1rem;
         border-radius: 8px;
         margin-top: 0.65rem;
         font-size: 0.9rem;
-        color: #1e293b;
+        color: #1e293b !important;
+    }
+    .action-card b,
+    .action-card li {
+        color: #1e293b !important;
     }
     .action-card-danger {
-        background: #fef2f2;
+        background: #fef2f2 !important;
         border-left: 4px solid #dc2626;
         padding: 0.85rem 1rem;
         border-radius: 8px;
         margin-top: 0.65rem;
         font-size: 0.9rem;
-        color: #7f1d1d;
+        color: #7f1d1d !important;
+    }
+    .action-card-danger b,
+    .action-card-danger li {
+        color: #7f1d1d !important;
     }
     </style>
     """,
