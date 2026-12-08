@@ -1,52 +1,85 @@
-[readme_predictive_maintenance_ai.md](https://github.com/user-attachments/files/35974442/readme_predictive_maintenance_ai.md)
-# ⚙️ Sistem Prediksi Kerusakan Mesin (Predictive Maintenance AI)
+# ⚙️ Predictive Maintenance Mesin Milling (AI4I 2020)
 
-Aplikasi web interaktif berbasis **Streamlit** dan **Machine Learning** untuk mendeteksi potensi kerusakan mesin industri secara *real-time* berdasarkan pembacaan sensor operasional. Model dilatih menggunakan **AI4I 2020 Predictive Maintenance Dataset** dengan penanganan *class imbalance* menggunakan **SMOTE**.
+Aplikasi web interaktif berbasis **Streamlit** dan **Machine Learning (XGBoost)** untuk mendeteksi dini potensi kegagalan proses pada mesin milling (*mesin frais*) industri secara *real-time* maupun massal (*batch CSV*).
 
----
-
-## ✨ Fitur Utama
-
-- **Prediksi Real-Time:** Mengklasifikasikan kondisi mesin (*Normal* atau *Berisiko Rusak*) beserta probabilitas kerusakannya.
-- **Simulasi Cepat (Preset):** Tersedia tombol preset untuk menguji skenario *Kondisi Normal*, *Risiko Panas*, serta *Keausan & Beban*.
-- **Konversi Suhu Otomatis:** Input suhu udara dan suhu proses dalam **Celcius (°C)** otomatis dikonversi ke **Kelvin (K)** agar sesuai dengan skala model.
-- **Indikasi Penyebab Kerusakan:** Memberikan catatan indikasi awal (seperti risiko *overheat*, keausan alat $\ge 200$ menit, atau beban torsi/daya mekanik tidak ideal).
-- **Transparansi Performa Model:** Menampilkan metrik evaluasi model terpilih (**F1-Score**, **Recall**, **Precision**, dan **ROC-AUC**).
+Model dilatih menggunakan **[AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)** dengan penanganan ketidakseimbangan kelas (*class imbalance*) menggunakan **SMOTE**.
 
 ---
 
-## 📁 Struktur Folder
+## 👨‍🎓 Informasi Proyek Akademik
 
-Pastikan susunan file di dalam repositori atau folder lokal kamu seperti berikut:
+- **Mata Kuliah:** Pembelajaran Mesin Cerdas (PMC) — Teknik Mesin, Universitas Udayana
+- **Tim Pengembang:** Sunu (063) & Ramon (062)
+- **Repositori:** `predictive-maintenance-app-pmc-final`
+
+---
+
+## ✨ Fitur Utama Aplikasi
+
+1. **🎛️ Monitoring & Prediksi Real-Time:**
+   - Klasifikasi status kesehatan mesin (*Aman* vs *Risiko Kerusakan*) lengkap dengan persentase probabilitas kegagalan.
+   - Simulasi cepat (*Preset*) untuk menguji skenario **Normal**, **Risiko Panas**, dan **Keausan & Beban**.
+   - Auto-konversi input suhu dari **Celcius (°C)** ke **Kelvin (K)** serta kalkulasi otomatis **Daya Mekanik (Watt)** dan **Selisih Suhu ($\Delta T$)**.
+   - Rekomendasi tindakan perawatan konkret untuk teknisi berdasarkan anomali yang terdeteksi.
+2. **📂 Prediksi Massal (Upload CSV):**
+   - Mendukung unggah file `.csv` berisi banyak baris data sensor sekaligus (tersedia template contoh dan tombol unduh hasil prediksi).
+3. **📈 Analisis Fitur (XAI) & Riwayat Simulasi:**
+   - Visualisasi *Feature Importance* dari model untuk melihat pengaruh masing-masing sensor terhadap keputusan prediksi, disertai log riwayat pengujian selama sesi berlangsung.
+4. **📘 Mengenal Mesin Milling & SOP Perawatan:**
+   - Skema komponen mesin milling vertikal dan titik 5 sensor AI4I 2020, penjelasan 5 mode kegagalan (*TWF, HDF, PWF, OSF, RNF*), serta panduan jadwal *preventive maintenance*.
+5. **🤖 Otomasi Keep-Alive (GitHub Actions):**
+   - Dilengkapi *cron job* terjadwal pada `.github/workflows/keep_alive.yml` untuk menjaga aplikasi Streamlit tetap aktif.
+
+---
+
+## 📁 Struktur Repositori & Alur Pengerjaan
+
+Susunan folder di dalam repositori ini mencerminkan alur kerja lengkap mulai dari eksplorasi data hingga *deployment*:
 
 ```text
-project-predictive-maintenance/
-├── app.py                               # Kode utama aplikasi Streamlit
-├── predictive_maintenance_model.joblib  # File model, scaler, fitur, dan metrik
-├── requirements.txt                     # Daftar library Python yang dibutuhkan
-├── .gitignore                           # Daftar file/folder yang diabaikan Git
-├── README.md                            # Dokumentasi proyek
-└── .streamlit/
-    └── config.toml                      # Konfigurasi tema & server Streamlit (opsional)
+predictive-maintenance-app-pmc-final/
+├── .devcontainer/                         # Konfigurasi environment container pengembangan
+├── .github/
+│   └── workflows/
+│       └── keep_alive.yml                 # Cron job otomatis menjaga server Streamlit tetap aktif
+├── .streamlit/
+│   └── config.toml                        # Pengaturan tema warna & konfigurasi server Streamlit
+├── dataset/                               # Dataset AI4I 2020 yang digunakan untuk pelatihan
+├── notebooks/                             # Notebook Google Colab (EDA, preprocessing, SMOTE, & training)
+├── app.py                                 # Kode utama dashboard web interaktif Streamlit
+├── predictive_maintenance_model.joblib    # Artefak model terlatih, scaler, daftar fitur, & metrik
+├── requirements.txt                       # Daftar dependensi library Python
+└── README.md                              # Dokumentasi proyek
 ```
 
 ---
 
-## 📊 Fitur Sensor yang Digunakan
+## 📊 Parameter Sensor & Mode Kegagalan
 
-Model menerima 5 parameter sensor utama:
-1. **Air temperature** — Suhu udara sekitar (°C $\rightarrow$ K)
-2. **Process temperature** — Suhu proses mesin (°C $\rightarrow$ K)
-3. **Rotational speed** — Kecepatan rotasi (RPM)
-4. **Torque** — Torsi beban mesin (Nm)
-5. **Tool wear** — Tingkat keausan alat (menit)
+Model menerima **5 parameter sensor operasional** utama:
+1. **Air temperature** — Suhu udara ruang sekitar (°C $\rightarrow$ K)
+2. **Process temperature** — Suhu proses pemotongan/gesekan (°C $\rightarrow$ K)
+3. **Rotational speed** — Kecepatan putaran *spindle* (RPM)
+4. **Torque** — Torsi beban penyayatan (Nm)
+5. **Tool wear** — Durasi keausan mata pahat (menit)
+
+Sistem dirancang untuk mendeteksi pola dari 5 mode kegagalan fisik pada standar **AI4I 2020**:
+- **TWF** (*Tool Wear Failure*) — Keausan pahat mencapai batas kritis ($\ge 200$ menit).
+- **HDF** (*Heat Dissipation Failure*) — Pelepasan panas tidak efektif ($\Delta T < 8.6^\circ\text{C}$ dengan putaran rendah).
+- **PWF** (*Power Failure*) — Daya mekanik di luar rentang kerja aman ($< 3.500\text{ W}$ atau $> 9.000\text{ W}$).
+- **OSF** (*Overstrain Failure*) — Beban berlebih akibat kombinasi keausan pahat tinggi dan torsi besar.
+- **RNF** (*Random Failures*) — Gangguan acak non-deterministik selama proses operasi.
 
 ---
 
-## 💻 Cara Menjalankan di Lokal
+## 💻 Cara Menjalankan di Komputer Lokal
 
-1. **Siapkan folder proyek** yang sudah berisi `app.py`, `predictive_maintenance_model.joblib`, dan `requirements.txt`.
-2. *(Opsional tapi disarankan)* Buat dan aktifkan *virtual environment*:
+1. **Clone repositori ini** dan masuk ke direktorinya:
+   ```bash
+   git clone https://github.com/pratama24063-sketch/predictive-maintenance-app-pmc-final.git
+   cd predictive-maintenance-app-pmc-final
+   ```
+2. *(Opsional)* Buat dan aktifkan *virtual environment*:
    ```bash
    python -m venv venv
    # Windows:
@@ -54,7 +87,7 @@ Model menerima 5 parameter sensor utama:
    # macOS / Linux:
    source venv/bin/activate
    ```
-3. **Instal seluruh dependensi:**
+3. **Instal seluruh library yang diperlukan:**
    ```bash
    pip install -r requirements.txt
    ```
@@ -62,22 +95,22 @@ Model menerima 5 parameter sensor utama:
    ```bash
    streamlit run app.py
    ```
-5. Buka browser dan akses alamat lokal yang muncul di terminal 
+5. Buka browser dan akses alamat lokal yang muncul di terminal (biasanya `http://localhost:8501`).
 
 ---
 
 ## 🚀 Cara Deploy ke Streamlit Community Cloud
 
-1. Upload seluruh file proyek (sesuai struktur folder di atas) ke repositori **GitHub**.
-2. Buka [share.streamlit.io](https://share.streamlit.io/) dan login menggunakan akun GitHub kamu.
+1. Pastikan seluruh file (`app.py`, `predictive_maintenance_model.joblib`, `requirements.txt`, dan `.streamlit/config.toml`) sudah terunggah ke repositori **GitHub**.
+2. Buka [share.streamlit.io](https://share.streamlit.io/) dan masuk menggunakan akun GitHub.
 3. Klik **New app**, lalu pilih:
-   - **Repository:** repositori proyek kamu
+   - **Repository:** `pratama24063-sketch/predictive-maintenance-app-pmc-final`
    - **Branch:** `main`
    - **Main file path:** `app.py`
-4. Klik **Deploy!** dan tunggu proses instalasi selesai.
+4. Klik **Deploy!** dan tunggu hingga aplikasi selesai dimuat.
 
 ---
 
-## ⚠️ Catatan Penting
+## ⚠️ Catatan Kompatibilitas
 
-Jika muncul *error* saat memuat file `predictive_maintenance_model.joblib` ketika *deploy*, pastikan versi library (`scikit-learn`, `xgboost`, `joblib`, `numpy`, `pandas`) di dalam `requirements.txt` disesuaikan dengan versi yang digunakan saat *training* di Google Colab.
+Apabila terjadi *error* saat memuat `predictive_maintenance_model.joblib` setelah pembaruan library, pastikan versi `scikit-learn`, `xgboost`, `joblib`, `numpy`, dan `pandas` pada `requirements.txt` selaras dengan versi yang tercatat di dalam *notebook* pelatihan pada folder `notebooks/`.
