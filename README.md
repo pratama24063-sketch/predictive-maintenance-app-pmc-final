@@ -9,7 +9,7 @@ Model dilatih menggunakan **[AI4I 2020 Predictive Maintenance Dataset](https://a
 ## 👨‍🎓 Informasi Proyek Akademik
 
 - **Mata Kuliah:** Pembelajaran Mesin Cerdas (PMC) — Teknik Mesin, Universitas Udayana
-- **Tim Pengembang:** Sunu (063) & Ramon (062)
+- **Tim Pengembang:** Rafly Sunu Pratama (240531063) & Ramon HOTpahala Purba (2405531062)
 - **Repositori:** `predictive-maintenance-app-pmc-final`
 
 ---
