@@ -150,14 +150,14 @@ st.markdown(
        STYLING & LOCK WARNA TABS (BENTUK ROUNDED PILL / KAPSUL HALUS)
        ========================================================================= */
     [data-testid="stMain"] .stTabs [data-baseweb="tab-list"] {
-        gap: 10px !important;
+        gap: 8px !important;
         background-color: rgba(255, 255, 255, 0.92) !important;
         padding: 0.45rem 0.55rem !important;
         border-radius: 16px !important;
         border: 1px solid rgba(203, 213, 225, 0.9) !important;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+        flex-wrap: wrap !important;
     }
-    /* Sembunyikan garis bawah & border kotak bawaan BaseWeb tab */
     [data-testid="stMain"] .stTabs [data-baseweb="tab-highlight"],
     [data-testid="stMain"] .stTabs [data-baseweb="tab-border"] {
         display: none !important;
@@ -165,7 +165,7 @@ st.markdown(
     [data-testid="stMain"] .stTabs button[data-baseweb="tab"],
     [data-testid="stMain"] .stTabs [data-baseweb="tab"] {
         border-radius: 999px !important;
-        padding: 0.5rem 1.25rem !important;
+        padding: 0.48rem 1.1rem !important;
         font-weight: 600 !important;
         color: #334155 !important;
         background-color: transparent !important;
@@ -354,7 +354,7 @@ st.markdown(
         border: 1px solid rgba(203, 213, 225, 0.85) !important;
     }
 
-    /* Box Rekomendasi Teknisi */
+    /* Box Rekomendasi Teknisi (Diberi margin-bottom agar tidak menabrak garis bawah) */
     .action-card {
         background: #f8fafc !important;
         border-left: 4px solid #2563eb;
@@ -378,6 +378,41 @@ st.markdown(
         margin-bottom: 0.75rem;
         font-size: 0.9rem;
         color: #7f1d1d !important;
+    }
+    .action-card-danger b,
+    .action-card-danger li {
+        color: #7f1d1d !important;
+    }
+
+    /* Kartu Edukasi & Mode Kegagalan */
+    .edu-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1;
+        border-top: 4px solid #1e3a8a;
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        margin-bottom: 0.85rem;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .edu-card h4 {
+        margin: 0 0 0.4rem 0 !important;
+        font-size: 1rem !important;
+        color: #0f172a !important;
+    }
+    .edu-card p, .edu-card li {
+        font-size: 0.88rem !important;
+        color: #334155 !important;
+        line-height: 1.5;
+    }
+    .tag-code {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1e3a8a !important;
+        font-weight: 700;
+        font-size: 0.75rem;
+        padding: 0.15rem 0.55rem;
+        border-radius: 6px;
+        margin-bottom: 0.35rem;
     }
     </style>
     """,
@@ -567,13 +602,14 @@ st.markdown(
 )
 
 # ==============================================================================
-# NAVIGASI TAB UTAMA
+# NAVIGASI TAB UTAMA (4 TAB LENGKAP)
 # ==============================================================================
-tab_realtime, tab_batch, tab_xai = st.tabs(
+tab_realtime, tab_batch, tab_xai, tab_guide = st.tabs(
     [
-        "🎛️ Monitoring & Prediksi Real-Time",
-        "📂 Prediksi Massal (Upload CSV)",
-        "📈 Analisis Fitur (XAI) & Riwayat",
+        "🎛️ Monitoring Real-Time",
+        "📂 Prediksi Massal (CSV)",
+        "📈 Analisis Fitur (XAI)",
+        "📘 Mengenal Mesin Milling & SOP",
     ]
 )
 
@@ -652,7 +688,6 @@ with tab_realtime:
                 use_container_width=True,
             )
 
-    # Jalankan analisis berdasarkan input terkini (otomatis terisi saat pertama dibuka)
     result = analyze_sensor_data(
         air_temp_c=st.session_state["air_temp_c"],
         process_temp_c=st.session_state["process_temp_c"],
@@ -794,7 +829,6 @@ with tab_batch:
             raw_df = pd.read_csv(uploaded_csv)
             work_df = raw_df.copy()
 
-            # Mapping otomatis jika pengguna upload format asli AI4I 2020
             ai4i_rename = {
                 "Air temperature [K]": "air_temp",
                 "Process temperature [K]": "process_temp",
@@ -814,7 +848,6 @@ with tab_batch:
                 )
             else:
                 model_input = work_df[features].copy()
-                # Jika suhu masih dalam Celcius (< 150), otomatis konversi ke Kelvin
                 if model_input["air_temp"].median() < 150:
                     model_input["air_temp"] = model_input["air_temp"] + 273.15
                 if model_input["process_temp"].median() < 150:
@@ -892,6 +925,203 @@ with tab_xai:
                 st.rerun()
         else:
             st.info(
-                "Belum ada riwayat pengujian tersimpan. Buka tab **Monitoring & Prediksi Real-Time** "
+                "Belum ada riwayat pengujian tersimpan. Buka tab **Monitoring Real-Time** "
                 "lalu klik **Analisis & Prediksi Status Mesin** untuk mulai mencatat hasil."
             )
+
+# ------------------------------------------------------------------------------
+# TAB 4: MENGENAL MESIN MILLING, ILUSTRASI SENSOR, & SOP PERAWATAN
+# ------------------------------------------------------------------------------
+with tab_guide:
+    st.subheader("🏭 Apa Itu Mesin Milling (Mesin Frais) & Cara Kerjanya?")
+
+    g_col1, g_col2 = st.columns([1.15, 1.0], gap="large")
+
+    with g_col1:
+        with st.container(border=True):
+            st.markdown(
+                """
+                **Mesin Milling (Mesin Frais)** adalah mesin perkakas industri yang digunakan untuk membentuk
+                material padat (logam, baja, aluminium, maupun plastik teknik) dengan cara menyayat benda kerja
+                menggunakan **mata pahat berputar bermata potong banyak (*rotary multi-tooth cutter*)**.
+
+                Berbeda dengan mesin bubut (di mana benda kerja yang berputar), pada mesin milling **pahat potong
+                berputar pada poros utama (*spindle*)**, sementara benda kerja dijepit kuat pada meja kerja (*worktable*)
+                yang bergerak presisi sepanjang sumbu **X (memanjang), Y (melintang), dan Z (vertikal)**.
+
+                **Mengapa Predictive Maintenance Penting pada Mesin Milling?**
+                - **Mencegah Kerusakan Mendadak (*Unplanned Downtime*):** Pahat yang patah atau *spindle* yang terlalu panas dapat menghentikan lini produksi dan merusak komponen mahal.
+                - **Menjaga Presisi Ukuran:** Keausan pahat (*tool wear*) yang melewati batas membuat hasil pemotongan kasar dan keluar dari toleransi ukuran.
+                - **Efisiensi Biaya Perawatan:** Penggantian komponen dilakukan tepat saat sensor menunjukkan gejala penurunan performa—tidak terlalu cepat (boros) dan tidak terlambat (rusak).
+                """
+            )
+
+    with g_col2:
+        with st.container(border=True):
+            st.markdown("**📐 Skema Mesin Milling & Titik Pemantauan 5 Sensor (AI4I 2020)**")
+            # Ilustrasi vektor SVG mandiri (tanpa link eksternal agar tidak pernah gagal dimuat)
+            st.markdown(
+                """
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px;">
+                <svg viewBox="0 0 520 330" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: sans-serif;">
+                  <rect x="0" y="0" width="520" height="330" rx="10" fill="#f8fafc"/>
+                  <!-- Kolom & Base Mesin -->
+                  <rect x="70" y="275" width="320" height="26" rx="5" fill="#1e293b"/>
+                  <rect x="95" y="45" width="65" height="230" rx="6" fill="#334155"/>
+                  <rect x="95" y="45" width="215" height="44" rx="6" fill="#1e3a8a"/>
+                  <!-- Motor & Spindle Head -->
+                  <rect x="225" y="89" width="66" height="58" rx="5" fill="#2563eb"/>
+                  <text x="258" y="122" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">SPINDLE</text>
+                  <!-- Tool Holder & End Mill Cutter -->
+                  <polygon points="244,147 272,147 266,172 250,172" fill="#64748b"/>
+                  <rect x="251" y="172" width="14" height="36" fill="#94a3b8"/>
+                  <line x1="251" y1="178" x2="265" y2="186" stroke="#1e293b" stroke-width="2"/>
+                  <line x1="251" y1="188" x2="265" y2="196" stroke="#1e293b" stroke-width="2"/>
+                  <line x1="251" y1="198" x2="265" y2="206" stroke="#1e293b" stroke-width="2"/>
+                  <!-- Benda Kerja & Meja Kerja -->
+                  <rect x="205" y="208" width="110" height="26" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+                  <text x="260" y="225" fill="#451a03" font-size="10" font-weight="bold" text-anchor="middle">BENDA KERJA</text>
+                  <rect x="165" y="234" width="190" height="18" rx="3" fill="#475569"/>
+                  <rect x="215" y="252" width="90" height="23" fill="#64748b"/>
+                  <!-- Pipa Coolant -->
+                  <path d="M 160 155 Q 195 155 236 196" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="4,3"/>
+                  <circle cx="242" cy="202" r="4" fill="#0ea5e9"/>
+                  <!-- Callout 1: Air Temperature -->
+                  <rect x="14" y="12" width="165" height="26" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                  <text x="96" y="29" fill="#0c4a6e" font-size="10.5" font-weight="bold" text-anchor="middle">1. Suhu Udara Ruang (K)</text>
+                  <!-- Callout 2: RPM -->
+                  <rect x="318" y="48" width="188" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+                  <text x="412" y="68" fill="#1e3a8a" font-size="10.5" font-weight="bold" text-anchor="middle">2. Kecepatan Rotasi (RPM)</text>
+                  <line x1="318" y1="64" x2="291" y2="105" stroke="#1d4ed8" stroke-width="1.5"/>
+                  <!-- Callout 3: Torque -->
+                  <rect x="318" y="96" width="188" height="32" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+                  <text x="412" y="116" fill="#4c1d95" font-size="10.5" font-weight="bold" text-anchor="middle">3. Torsi Beban Potong (Nm)</text>
+                  <line x1="318" y1="112" x2="272" y2="158" stroke="#6d28d9" stroke-width="1.5"/>
+                  <!-- Callout 4: Tool Wear -->
+                  <rect x="318" y="146" width="188" height="32" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+                  <text x="412" y="166" fill="#7f1d1d" font-size="10.5" font-weight="bold" text-anchor="middle">4. Keausan Pahat (Menit)</text>
+                  <line x1="318" y1="162" x2="266" y2="190" stroke="#dc2626" stroke-width="1.5"/>
+                  <!-- Callout 5: Process Temp -->
+                  <rect x="318" y="196" width="188" height="32" rx="6" fill="#ffedd5" stroke="#ea580c"/>
+                  <text x="412" y="216" fill="#7c2d12" font-size="10.5" font-weight="bold" text-anchor="middle">5. Suhu Proses Gesekan (K)</text>
+                  <line x1="318" y1="212" x2="315" y2="218" stroke="#ea580c" stroke-width="1.5"/>
+                </svg>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.caption("Diagram komponen utama mesin milling vertikal beserta 5 titik pembacaan sensor pada dataset AI4I 2020.")
+
+    st.divider()
+    st.subheader("⚠️ 5 Jenis Mode Kegagalan Mesin Milling (Standar Dataset AI4I 2020)")
+    st.caption(
+        "Dataset AI4I 2020 mengklasifikasikan potensi kerusakan mesin milling ke dalam 5 mode kegagalan fisik berikut:"
+    )
+
+    fm_c1, fm_c2, fm_c3 = st.columns(3)
+    with fm_c1:
+        st.markdown(
+            """
+            <div class="edu-card">
+                <span class="tag-code">TWF • Tool Wear Failure</span>
+                <h4>1. Kegagalan Keausan Pahat</h4>
+                <p>Terjadi ketika mata pahat sudah digunakan terlalu lama (umumnya <b>200 – 240 menit</b>) sehingga sisi potong tumpul dan berisiko patah saat menyayat material.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            """
+            <div class="edu-card">
+                <span class="tag-code">OSF • Overstrain Failure</span>
+                <h4>4. Kegagalan Beban Berlebih</h4>
+                <p>Terjadi akibat kombinasi <b>keausan pahat yang sudah tinggi</b> ditambah <b>torsi pemotongan yang besar</b> sehingga beban mekanis melampaui batas kekuatan alat.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with fm_c2:
+        st.markdown(
+            """
+            <div class="edu-card">
+                <span class="tag-code">HDF • Heat Dissipation Failure</span>
+                <h4>2. Kegagalan Pelepasan Panas</h4>
+                <p>Terjadi saat selisih suhu proses dan suhu udara terlalu kecil (<b>ΔT &lt; 8,6°C</b>) disertai putaran rendah (<b>&lt; 1.380 RPM</b>), menandakan pendinginan tidak efektif.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            """
+            <div class="edu-card">
+                <span class="tag-code">RNF • Random Failures</span>
+                <h4>5. Kegagalan Acak Sistem</h4>
+                <p>Gangguan non-deterministik yang terjadi tiba-tiba di luar pola parameter sensor normal (misalnya cacat material benda kerja atau lonjakan tegangan listrik).</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with fm_c3:
+        st.markdown(
+            """
+            <div class="edu-card">
+                <span class="tag-code">PWF • Power Failure</span>
+                <h4>3. Kegagalan Daya Mekanik</h4>
+                <p>Terjadi apabila perkalian torsi dan kecepatan sudut (<b>Daya = Torsi × ω</b>) berada di luar rentang kerja aman mesin, yaitu <b>&lt; 3.500 W</b> atau <b>&gt; 9.000 W</b>.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.divider()
+    st.subheader("🛠️ Panduan Standar Perawatan Mesin Milling (SOP Maintenance)")
+
+    sop_c1, sop_c2 = st.columns(2, gap="large")
+    with sop_c1:
+        with st.container(border=True):
+            st.markdown("### 📅 Jadwal Preventive Maintenance")
+            st.markdown(
+                """
+                **1. Pemeriksaan Harian (Sebelum & Sesudah Operasi)**
+                - Periksa volume, kejernihan, dan tekanan semprotan cairan pendingin (*coolant*).
+                - Bersihkan sisa serbuk/beram logam (*chips*) dari meja kerja, alur T-slot, dan *slideway*.
+                - Dengarkan suara putaran awal *spindle* (pastikan tidak ada bunyi berdecit atau getaran tidak wajar).
+                - Pastikan pencekaman ragum dan *tool holder* terpasang kencang sebelum memulai pemotongan.
+
+                **2. Pemeriksaan Mingguan & Berkala**
+                - Isi ulang oli pelumas pada sistem rel geser (*guideway*) dan poros ulir (*ballscrew*).
+                - Periksa kondisi fisik mata pahat (*end mill*) menggunakan kaca pembesar untuk mendeteksi retak mikro.
+                - Periksa ketegangan sabuk penggerak (*drive belt*) serta kebersihan ventilasi motor utama.
+                """
+            )
+
+    with sop_c2:
+        with st.container(border=True):
+            st.markdown("### 🩺 Matriks Penanganan Anomali Sensor")
+            sop_df = pd.DataFrame(
+                [
+                    {
+                        "Gejala Sensor": "Selisih suhu (ΔT) < 8,6°C & RPM turun",
+                        "Potensi Masalah": "Overheating / Pendinginan terhambat",
+                        "Tindakan Teknisi": "Tambah debit coolant, bersihkan filter & ventilasi spindle",
+                    },
+                    {
+                        "Gejala Sensor": "Keausan pahat ≥ 200 menit",
+                        "Potensi Masalah": "Mata pahat tumpul (risiko TWF/OSF)",
+                        "Tindakan Teknisi": "Hentikan siklus sejenak & ganti mata pahat baru",
+                    },
+                    {
+                        "Gejala Sensor": "Torsi > 55 Nm atau Daya > 9.000 W",
+                        "Potensi Masalah": "Beban penyayatan terlalu berat",
+                        "Tindakan Teknisi": "Kurangi kedalaman potong (depth of cut) & feed rate",
+                    },
+                    {
+                        "Gejala Sensor": "Daya mekanik < 3.500 W",
+                        "Potensi Masalah": "Putaran terlalu rendah / selip transmisi",
+                        "Tindakan Teknisi": "Periksa belt penggerak & sesuaikan parameter RPM",
+                    },
+                ]
+            )
+            st.dataframe(sop_df, use_container_width=True, hide_index=True)
