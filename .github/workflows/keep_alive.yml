@@ -1,0 +1,49 @@
+name: Keep Streamlit App Alive
+
+on:
+  schedule:
+    # Jalan otomatis setiap 6 jam sekali
+    - cron: "0 */6 * * *"
+  # Supaya bisa dites manual kapan saja
+  workflow_dispatch:
+
+jobs:
+  ping-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright & Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Kunjungi Aplikasi Streamlit
+        env:
+          APP_URL: "https://predictivemaintenancemesinmilling.streamlit.app"
+        run: |
+          python -c '
+          import os
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ["APP_URL"]
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              page = browser.new_page()
+              print("Mengunjungi:", url)
+              page.goto(url, timeout=60000)
+              page.wait_for_timeout(15000)
+
+              # Jika aplikasi terlanjur sleep, klik tombol wake-up otomatis
+              wake_btn = page.get_by_text("get this app back up", exact=False)
+              if wake_btn.count() > 0:
+                  print("Aplikasi sedang sleep, membangunkan...")
+                  wake_btn.first.click()
+                  page.wait_for_timeout(45000)
+
+              print("Selesai! Aplikasi aktif.")
+              browser.close()
+          '
