@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CUSTOM CSS: LOCK WARNA UI (ANTI-HILANG SAAT DARK/LIGHT MODE WINDOWS/STREAMLIT)
+# CUSTOM CSS: LOCK WARNA UI, JARAK HEADER BANNER, & ROUNDED PILL TABS
 # ==============================================================================
 st.markdown(
     """
@@ -36,18 +36,18 @@ st.markdown(
         color: #0f172a !important;
     }
 
-    /* Header bar atas transparan terang */
+    /* Header bar atas transparan agar tidak memotong bagian atas Hero Banner */
     header[data-testid="stHeader"] {
-        background-color: rgba(238, 242, 247, 0.85) !important;
+        background-color: transparent !important;
     }
     header[data-testid="stHeader"] * {
         color: #0f172a !important;
     }
 
-    /* Merapikan padding atas & lebar kontainer halaman */
+    /* Beri jarak atas yang cukup agar Hero Banner tidak tertindih toolbar Streamlit */
     .block-container {
-        padding-top: 1.5rem;
-        padding-bottom: 2.5rem;
+        padding-top: 3.75rem !important;
+        padding-bottom: 2.5rem !important;
         max-width: 1200px;
     }
 
@@ -83,13 +83,128 @@ st.markdown(
     }
 
     /* =========================================================================
+       HERO BANNER HEADER (LOCK SEMUA TEKS PUTIH & PILL BADGE)
+       ========================================================================= */
+    .hero-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%) !important;
+        padding: 1.75rem 2rem;
+        border-radius: 16px;
+        color: #ffffff !important;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.22);
+        margin-bottom: 1.35rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner,
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner div,
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner span,
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner p,
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner b {
+        color: #ffffff !important;
+    }
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner .hero-badge {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.22);
+        border: 1px solid rgba(56, 189, 248, 0.5);
+        color: #bae6fd !important;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        margin-bottom: 0.65rem;
+        text-transform: uppercase;
+    }
+    .hero-title {
+        font-size: 1.85rem;
+        font-weight: 800;
+        margin: 0 0 0.45rem 0;
+        line-height: 1.25;
+        color: #ffffff !important;
+    }
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner .hero-subtitle {
+        font-size: 0.95rem;
+        color: #e2e8f0 !important;
+        margin: 0 0 1rem 0;
+        line-height: 1.5;
+    }
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner .hero-subtitle a {
+        color: #7dd3fc !important;
+        text-decoration: underline;
+        font-weight: 600;
+    }
+    .hero-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+    }
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero-banner .hero-pill {
+        background: rgba(15, 23, 42, 0.52);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        color: #f1f5f9 !important;
+    }
+
+    /* =========================================================================
+       STYLING & LOCK WARNA TABS (BENTUK ROUNDED PILL / KAPSUL HALUS)
+       ========================================================================= */
+    [data-testid="stMain"] .stTabs [data-baseweb="tab-list"] {
+        gap: 10px !important;
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        padding: 0.45rem 0.55rem !important;
+        border-radius: 16px !important;
+        border: 1px solid rgba(203, 213, 225, 0.9) !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    }
+    /* Sembunyikan garis bawah & border kotak bawaan BaseWeb tab */
+    [data-testid="stMain"] .stTabs [data-baseweb="tab-highlight"],
+    [data-testid="stMain"] .stTabs [data-baseweb="tab-border"] {
+        display: none !important;
+    }
+    [data-testid="stMain"] .stTabs button[data-baseweb="tab"],
+    [data-testid="stMain"] .stTabs [data-baseweb="tab"] {
+        border-radius: 999px !important;
+        padding: 0.5rem 1.25rem !important;
+        font-weight: 600 !important;
+        color: #334155 !important;
+        background-color: transparent !important;
+        border: 1px solid transparent !important;
+        transition: all 0.2s ease !important;
+    }
+    [data-testid="stMain"] .stTabs button[data-baseweb="tab"]:hover,
+    [data-testid="stMain"] .stTabs [data-baseweb="tab"]:hover {
+        background-color: #e2e8f0 !important;
+        color: #0f172a !important;
+    }
+    [data-testid="stMain"] .stTabs button[data-baseweb="tab"] p,
+    [data-testid="stMain"] .stTabs button[data-baseweb="tab"] span,
+    [data-testid="stMain"] .stTabs [data-baseweb="tab"] p,
+    [data-testid="stMain"] .stTabs [data-baseweb="tab"] span {
+        color: #334155 !important;
+        margin: 0 !important;
+    }
+    [data-testid="stMain"] .stTabs button[data-baseweb="tab"][aria-selected="true"],
+    [data-testid="stMain"] .stTabs [data-baseweb="tab"][aria-selected="true"] {
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%) !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 10px rgba(30, 58, 138, 0.24) !important;
+    }
+    [data-testid="stMain"] .stTabs button[data-baseweb="tab"][aria-selected="true"] p,
+    [data-testid="stMain"] .stTabs button[data-baseweb="tab"][aria-selected="true"] span,
+    [data-testid="stMain"] .stTabs [data-baseweb="tab"][aria-selected="true"] p,
+    [data-testid="stMain"] .stTabs [data-baseweb="tab"][aria-selected="true"] span {
+        color: #ffffff !important;
+    }
+
+    /* =========================================================================
        LOCK WARNA INPUT NUMBER, TOMBOL STEP (+/-), & FILE UPLOADER
        ========================================================================= */
     [data-testid="stMain"] [data-baseweb="input"],
     [data-testid="stMain"] [data-baseweb="base-input"] {
         background-color: #f8fafc !important;
         border: 1px solid #cbd5e1 !important;
-        border-radius: 8px !important;
+        border-radius: 10px !important;
     }
 
     [data-testid="stMain"] input {
@@ -114,6 +229,7 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] {
         background-color: #f8fafc !important;
         border: 1.5px dashed #94a3b8 !important;
+        border-radius: 12px !important;
         color: #1e293b !important;
     }
     [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] span,
@@ -130,6 +246,7 @@ st.markdown(
         background-color: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
+        border-radius: 10px !important;
         font-weight: 600 !important;
     }
     [data-testid="stMain"] button[kind="secondary"]:hover,
@@ -149,6 +266,7 @@ st.markdown(
         background-color: #1e3a8a !important;
         color: #ffffff !important;
         border: 1px solid #1e3a8a !important;
+        border-radius: 10px !important;
         font-weight: 600 !important;
     }
     [data-testid="stMain"] button[kind="primary"]:hover,
@@ -219,73 +337,11 @@ st.markdown(
         background-color: rgba(255, 255, 255, 0.10) !important;
         color: #ffffff !important;
         border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        border-radius: 10px !important;
     }
     section[data-testid="stSidebar"] a[data-testid="stBaseLinkButton-secondary"]:hover,
     section[data-testid="stSidebar"] button:hover {
         background-color: rgba(255, 255, 255, 0.18) !important;
-        color: #ffffff !important;
-    }
-
-    /* =========================================================================
-       HERO BANNER HEADER
-       ========================================================================= */
-    .hero-banner {
-        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%) !important;
-        padding: 1.75rem 2rem;
-        border-radius: 16px;
-        color: #ffffff !important;
-        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.22);
-        margin-bottom: 1.25rem;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .hero-badge {
-        display: inline-block;
-        background: rgba(56, 189, 248, 0.2);
-        border: 1px solid rgba(56, 189, 248, 0.45);
-        color: #bae6fd !important;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        padding: 0.25rem 0.75rem;
-        border-radius: 999px;
-        margin-bottom: 0.65rem;
-        text-transform: uppercase;
-    }
-    .hero-title {
-        font-size: 1.85rem;
-        font-weight: 800;
-        margin: 0 0 0.45rem 0;
-        line-height: 1.25;
-        color: #ffffff !important;
-    }
-    .hero-subtitle {
-        font-size: 0.95rem;
-        color: #e2e8f0 !important;
-        margin: 0 0 1rem 0;
-        line-height: 1.5;
-    }
-    .hero-subtitle b {
-        color: #ffffff !important;
-    }
-    .hero-subtitle a {
-        color: #7dd3fc !important;
-        text-decoration: underline;
-        font-weight: 600;
-    }
-    .hero-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-    .hero-pill {
-        background: rgba(15, 23, 42, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        padding: 0.3rem 0.75rem;
-        border-radius: 8px;
-        font-size: 0.8rem;
-        color: #f8fafc !important;
-    }
-    .hero-pill b {
         color: #ffffff !important;
     }
 
@@ -296,34 +352,6 @@ st.markdown(
         border-radius: 14px;
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
         border: 1px solid rgba(203, 213, 225, 0.85) !important;
-    }
-
-    /* Styling & Lock Warna Tabs */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-        background-color: rgba(255, 255, 255, 0.88) !important;
-        padding: 0.35rem;
-        border-radius: 12px;
-        border: 1px solid rgba(203, 213, 225, 0.85);
-    }
-    .stTabs [data-baseweb="tab"] {
-        border-radius: 8px;
-        padding: 0.5rem 1rem;
-        font-weight: 600;
-        color: #334155 !important;
-        background-color: transparent !important;
-    }
-    .stTabs [data-baseweb="tab"] p,
-    .stTabs [data-baseweb="tab"] span {
-        color: #334155 !important;
-    }
-    .stTabs [aria-selected="true"] {
-        background-color: #1e3a8a !important;
-        color: #ffffff !important;
-    }
-    .stTabs [aria-selected="true"] p,
-    .stTabs [aria-selected="true"] span {
-        color: #ffffff !important;
     }
 
     /* Box Rekomendasi Teknisi */
