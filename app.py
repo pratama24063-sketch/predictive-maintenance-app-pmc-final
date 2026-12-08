@@ -361,6 +361,7 @@ st.markdown(
         padding: 0.85rem 1rem;
         border-radius: 8px;
         margin-top: 0.65rem;
+        margin-bottom: 0.75rem;
         font-size: 0.9rem;
         color: #1e293b !important;
     }
@@ -374,11 +375,8 @@ st.markdown(
         padding: 0.85rem 1rem;
         border-radius: 8px;
         margin-top: 0.65rem;
+        margin-bottom: 0.75rem;
         font-size: 0.9rem;
-        color: #7f1d1d !important;
-    }
-    .action-card-danger b,
-    .action-card-danger li {
         color: #7f1d1d !important;
     }
     </style>
