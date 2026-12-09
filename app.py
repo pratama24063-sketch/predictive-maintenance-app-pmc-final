@@ -585,7 +585,7 @@ st.markdown(
     f"""
     <div class="hero-banner">
         <div class="hero-badge">Smart Manufacturing • Predictive Maintenance</div>
-        <div class="hero-title">⚙️ Predictive Maintenance Mesin lllllMilling (AI4I 2020)</div>
+        <div class="hero-title">⚙️ Predictive Maintenance Mesin Milling (AI4I 2020)</div>
         <div class="hero-subtitle">
             Sistem deteksi dini potensi kegagalan proses milling berbasis <b>{model_name}</b> menggunakan dataset
             <a href="{DATASET_URL}" target="_blank">AI4I 2020 Predictive Maintenance</a>.
