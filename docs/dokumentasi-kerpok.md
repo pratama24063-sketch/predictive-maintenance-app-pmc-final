@@ -1,7 +1,7 @@
 # 👥 Dokumentasi Progres Kerja Kelompok (Week 1 – Week 4)
 
 **Proyek:** Predictive Maintenance Mesin Milling (AI4I 2020)  
-**Tim Penyusun:** Sunu (063) & Ramon (062) — Teknik Mesin, Universitas Udayana
+**Tim Penyusun:** Rafly Sunu (2405531063) & Ramon HOTpahala (2405531063062) — Teknik Mesin, Universitas Udayana
 
 ---
 
