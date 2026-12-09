@@ -79,7 +79,7 @@ predictive-maintenance-app-pmc-final/
 Alur kerja sistem mengintegrasikan proses pelatihan model di **Google Colab**, manajemen kode & otomasi di **GitHub**, serta inferensi interaktif pada **Streamlit Cloud** melalui 3 fase (10 lapisan pemrosesan):
 
 <p align="center">
-  <img width="880" alt="Arsitektur Model dan Workflow End-to-End.png" src="docs/Diagram_Arsitektur_Unified_End_to_End.png" />
+  <img width="880" alt="Diagram_Arsitektur_Unified_End_to_End.png" src="docs/Diagram_Arsitektur_Unified_End_to_End.png" />
 </p>
 
 ### Ringkasan Alur Pemrosesan Data (10 Layer)
