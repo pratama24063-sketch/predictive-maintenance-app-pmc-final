@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(
-    page_title="Predictive Maintenance — Mesin Milling gcjjvhjj(AI4I 2020)",
+    page_title="Predictive Maintenance — Mesin Milling (AI4I 2020)",
     page_icon="⚙️",
     layout="wide",
     initial_sidebar_state="expanded",
