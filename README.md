@@ -71,7 +71,6 @@ predictive-maintenance-app-pmc-final/
 ├── requirements.txt                       # Daftar dependensi library Python
 └── README.md                              # Dokumentasi proyek
 ```
-
 ---
 
 ## 🔄 Arsitektur Model & Workflow End-to-End
@@ -79,7 +78,7 @@ predictive-maintenance-app-pmc-final/
 Alur kerja sistem mengintegrasikan proses pelatihan model di **Google Colab**, manajemen kode & otomasi di **GitHub**, serta inferensi interaktif pada **Streamlit Cloud** melalui 3 fase (10 lapisan pemrosesan):
 
 <p align="center">
-  <img width="880" alt="Diagram_Arsitektur_Unified_End_to_End.png" src="docs/Diagram_Arsitektur_Unified_End_to_End.png" />
+  <img width="880" alt="Arsitektur Model dan Workflow End-to-End" src="Diagram_Arsitektur_Unified_End_to_End.png" />
 </p>
 
 ### Ringkasan Alur Pemrosesan Data (10 Layer)
@@ -91,8 +90,8 @@ Alur kerja sistem mengintegrasikan proses pelatihan model di **Google Colab**, m
 | **Fase 2: Artefak & GitHub**<br>*(Repositori `main`)* | **Layer 5–6:** Serialisasi & Otomasi | Menyimpan bundel model & *scaler* ke `predictive_maintenance_model.joblib`, lalu menghubungkannya ke GitHub bersama `app.py`, `.streamlit/config.toml`, dan *cron job* `keep_alive.yml`. |
 | **Fase 3: Online Inferensi**<br>*(Streamlit Cloud — `app.py`)* | **Layer 7–8:** Input & Pra-Proses | Menerima input pengguna (°C, RPM, Nm, menit) via form *real-time*, tombol *preset*, atau unggahan *batch CSV*, lalu mengonversi suhu ke Kelvin dan menghitung daya mekanik (W) serta $\Delta T$. |
 | **Fase 3: Online Inferensi**<br>*(Streamlit Cloud — `app.py`)* | **Layer 9–10:** Prediksi & SOP | Menjalankan `predict()` dan `predict_proba()` dari berkas `.joblib` untuk menampilkan status kesehatan mesin (**AMAN** / **PERINGATAN**), grafik XAI, serta rekomendasi tindakan teknisi. |
-
 ---
+
 ## 📊 Parameter Sensor & Mode Kegagalan
 
 Model menerima **5 parameter sensor operasional** utama:
