@@ -1,5 +1,10 @@
 # ⚙️ Predictive Maintenance Mesin Milling (AI4I 2020)
 
+[![Buka Website](https://img.shields.io/badge/🌐_Live_Website-Streamlit-FF4B4B?style=for-the-badge)](https://predictivemaintenancemesinmilling.streamlit.app)
+[![Dokumentasi Website](https://img.shields.io/badge/🖥️_Dokumentasi-Website-1e3a8a?style=for-the-badge)](docs/dokumentasi-website.md)
+[![Dokumentasi Kerpok](https://img.shields.io/badge/👥_Dokumentasi-Kerja_Kelompok-0284c7?style=for-the-badge)](docs/dokumentasi-kerpok.md)
+[![Notebook Training](https://img.shields.io/badge/📓_Google_Colab-Training_Model-F9AB00?style=for-the-badge)](notebooks/)
+
 Aplikasi web interaktif berbasis **Streamlit** dan **Machine Learning (XGBoost)** untuk mendeteksi dini potensi kegagalan proses pada mesin milling (*mesin frais*) industri secara *real-time* maupun massal (*batch CSV*).
 
 Model dilatih menggunakan **[AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)** dengan penanganan ketidakseimbangan kelas (*class imbalance*) menggunakan **SMOTE**.
@@ -11,6 +16,18 @@ Model dilatih menggunakan **[AI4I 2020 Predictive Maintenance Dataset](https://a
 - **Mata Kuliah:** Pembelajaran Mesin Cerdas (PMC) — Teknik Mesin, Universitas Udayana
 - **Tim Pengembang:** Rafly Sunu Pratama (240531063) & Ramon HOTpahala Purba (2405531062)
 - **Repositori:** `predictive-maintenance-app-pmc-final`
+
+---
+
+## 📑 Navigasi Cepat & Dokumentasi Proyek
+
+| Halaman / Folder | Tautan Langsung | Keterangan Isi |
+| :--- | :--- | :--- |
+| **🖥️ Dokumentasi Website** | [**Buka `docs/dokumentasi-website.md`**](docs/dokumentasi-website.md) | Tangkapan layar (*screenshot*) dan penjelasan lengkap seluruh fitur & 4 tab aplikasi web. |
+| **👥 Dokumentasi Kerja Kelompok** | [**Buka `docs/dokumentasi-kerpok.md`**](docs/dokumentasi-kerpok.md) | Laporan progres pengerjaan kelompok dari **Minggu 1 hingga Minggu 4** beserta bukti dokumentasi. |
+| **🌐 Aplikasi Web (Live Demo)** | [**predictivemaintenancemesinmilling.streamlit.app**](https://predictivemaintenancemesinmilling.streamlit.app) | Dashboard interaktif siap pakai yang ter-deploy di Streamlit Community Cloud. |
+| **📓 Notebook Olah Data & Training** | [**Buka Folder `notebooks/`**](notebooks/) | Kode Google Colab berisi EDA, *preprocessing*, SMOTE, pelatihan model, dan evaluasi metrik. |
+| **📂 Dataset Mentah** | [**Buka Folder `dataset/`**](dataset/) | Dataset standar industri *AI4I 2020 Predictive Maintenance* yang digunakan untuk pelatihan. |
 
 ---
 
@@ -45,6 +62,9 @@ predictive-maintenance-app-pmc-final/
 ├── .streamlit/
 │   └── config.toml                        # Pengaturan tema warna & konfigurasi server Streamlit
 ├── dataset/                               # Dataset AI4I 2020 yang digunakan untuk pelatihan
+├── docs/
+│   ├── dokumentasi-kerpok.md              # Dokumentasi progres kerja kelompok (Week 1–4)
+│   └── dokumentasi-website.md             # Dokumentasi tampilan & fitur aplikasi web
 ├── notebooks/                             # Notebook Google Colab (EDA, preprocessing, SMOTE, & training)
 ├── app.py                                 # Kode utama dashboard web interaktif Streamlit
 ├── predictive_maintenance_model.joblib    # Artefak model terlatih, scaler, daftar fitur, & metrik
@@ -69,33 +89,6 @@ Sistem dirancang untuk mendeteksi pola dari 5 mode kegagalan fisik pada standar 
 - **PWF** (*Power Failure*) — Daya mekanik di luar rentang kerja aman ($< 3.500\text{ W}$ atau $> 9.000\text{ W}$).
 - **OSF** (*Overstrain Failure*) — Beban berlebih akibat kombinasi keausan pahat tinggi dan torsi besar.
 - **RNF** (*Random Failures*) — Gangguan acak non-deterministik selama proses operasi.
-
----
-
-## 💻 Cara Menjalankan di Komputer Lokal
-
-1. **Clone repositori ini** dan masuk ke direktorinya:
-   ```bash
-   git clone https://github.com/pratama24063-sketch/predictive-maintenance-app-pmc-final.git
-   cd predictive-maintenance-app-pmc-final
-   ```
-2. *(Opsional)* Buat dan aktifkan *virtual environment*:
-   ```bash
-   python -m venv venv
-   # Windows:
-   venv\Scripts\activate
-   # macOS / Linux:
-   source venv/bin/activate
-   ```
-3. **Instal seluruh library yang diperlukan:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. **Jalankan aplikasi Streamlit:**
-   ```bash
-   streamlit run app.py
-   ```
-5. Buka browser dan akses alamat lokal yang muncul di terminal (biasanya `http://localhost:8501`).
 
 ---
 
