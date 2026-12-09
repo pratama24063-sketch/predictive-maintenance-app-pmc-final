@@ -1,7 +1,6 @@
 # 🖥️ Dokumentasi Website — Predictive Maintenance Mesin Milling (AI4I 2020)
 
 **Live Demo Aplikasi:** [predictivemaintenancemesinmilling.streamlit.app](https://predictivemaintenancemesinmilling.streamlit.app)  
-**Tim Penyusun:** Sunu (063) & Ramon (062) — Teknik Mesin, Universitas Udayana
 
 ---
 
