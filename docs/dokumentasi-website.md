@@ -13,7 +13,7 @@ Halaman utama menampilkan *hero banner* informasi sistem, **Panel Informasi Sist
 - **Input Parameter Sensor:** Form input 5 sensor utama (*Suhu Udara*, *Suhu Proses*, *Kecepatan Rotasi*, *Torsi*, dan *Keausan Alat*) dengan konversi otomatis satuan Celcius (°C) ke Kelvin (K).
 - **Hasil Diagnostik Sistem:** Menampilkan status kesehatan mesin (*AMAN* / *PERINGATAN*), probabilitas kerusakan, daya mekanik (W), selisih suhu ($\Delta T$), serta kotak rekomendasi tindakan teknisi.
 
-<img width="850" alt="Tab Monitoring Real-Time" src="PASTE_LINK_GAMBAR_1_DI_SINI" />
+<img width="850" alt="Tab Monitoring Real-Time" src="https://github.com/user-attachments/assets/da9cedf5-eedf-4d71-af21-0a59689d3b0a" />
 
 ---
 
@@ -24,7 +24,7 @@ Fitur untuk menganalisis banyak baris data sensor mesin milling sekaligus dalam 
 - **Download Template CSV Contoh:** Menyediakan format standar kolom sensor siap pakai.
 - **Auto-Deteksi Format Kolom & Satuan:** Mendukung nama kolom pendek maupun format asli dataset AI4I 2020, serta mengunduh kembali hasil prediksi lengkap dengan persentase risiko.
 
-<img width="850" alt="Tab Prediksi Massal CSV" src="PASTE_LINK_GAMBAR_2_DI_SINI" />
+<img width="850" alt="Tab Prediksi Massal CSV" src="https://github.com/user-attachments/assets/0a04599f-b86a-47d4-9323-fbf8d80a358e" />
 
 ---
 
@@ -35,7 +35,7 @@ Menyediakan transparansi keputusan model *Machine Learning* (*Explainable AI*) d
 - **Pengaruh Fitur Sensor (XGBoost):** Grafik batang tingkat kontribusi masing-masing sensor dalam menentukan prediksi kerusakan.
 - **Riwayat Pengujian Sesi Ini:** Tabel log otomatis setiap kali pengguna menjalankan analisis prediksi pada tab *Monitoring Real-Time*.
 
-<img width="850" alt="Tab Analisis Fitur XAI" src="PASTE_LINK_GAMBAR_3_DI_SINI" />
+<img width="850" alt="Tab Analisis Fitur XAI" src="https://github.com/user-attachments/assets/912b754e-92ce-4bac-a02d-b2e18971d81e" />
 
 ---
 
@@ -44,9 +44,9 @@ Menyediakan transparansi keputusan model *Machine Learning* (*Explainable AI*) d
 ### A. Prinsip Kerja Mesin Milling & Skema 5 Titik Sensor
 Menjelaskan mekanisme penyayatan benda kerja menggunakan pahat putar (*rotary multi-tooth cutter*), urgensi *predictive maintenance*, serta diagram skema mesin milling vertikal beserta 5 titik pembacaan sensor standar AI4I 2020.
 
-<img width="850" alt="Skema Mesin Milling dan 5 Titik Sensor" src="PASTE_LINK_GAMBAR_4_DI_SINI" />
+<img width="850" alt="Skema Mesin Milling dan 5 Titik Sensor" src="https://github.com/user-attachments/assets/3db10b00-2436-4a03-82b1-75f66bdbe413" />
 
 ### B. 5 Mode Kegagalan & Panduan SOP Maintenance
 Merangkum 5 klasifikasi kegagalan fisik standar dataset AI4I 2020 (**TWF**, **HDF**, **PWF**, **OSF**, dan **RNF**) beserta jadwal *preventive maintenance* (harian & mingguan) dan matriks tindakan teknisi berdasarkan gejala sensor.
 
-<img width="850" alt="5 Mode Kegagalan dan SOP Maintenance" src="PASTE_LINK_GAMBAR_5_DI_SINI" />
+<img width="850" alt="5 Mode Kegagalan dan SOP Maintenance" src="https://github.com/user-attachments/assets/49c2f5c7-2bdd-4274-9fb4-bfa898ff2d40" />
